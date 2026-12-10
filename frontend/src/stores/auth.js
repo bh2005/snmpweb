@@ -21,7 +21,7 @@ export const useAuthStore = defineStore('auth', {
   actions: {
     async login(username, password) {
       const authHeader = `Basic ${btoa(`${username}:${password}`)}`
-      const res = await axios.get('/api/whoami', {
+      const res = await axios.get('api/whoami', {
         headers: { Authorization: authHeader },
       })
       this.username = res.data.username
