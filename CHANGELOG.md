@@ -4,6 +4,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Added
 - SNMP GET/WALK gegen v1/v2c/v3-Agenten (FastAPI-Backend, async pysnmp)
 - TCP-Port-Scan per nmap (Standard: `-sT`, ohne Extra-Capabilities lauffähig)
@@ -35,6 +37,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
   nur noch das fertige `frontend/dist`
 
 ### Fixed
+- Login und API funktionieren auch hinter einem Reverse-Proxy-Unterpfad (relative Pfade)
 - Eigener Timeout-Guard für SNMP WALK: eine pysnmp-Version-7-Regression lässt
   `walk_cmd` bei einem echten Request-Timeout (Gerät nicht erreichbar,
   falsche Community) unbegrenzt hängen, statt einen Fehler zurückzugeben
