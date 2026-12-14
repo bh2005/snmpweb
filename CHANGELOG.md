@@ -51,7 +51,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
   `REQUESTS_CA_BUNDLE` zeigt jetzt auf den System-Trust-Store
 - Docker-Build scheiterte hinter TLS-Inspection-Proxies komplett (`npm
   install`/`pip install` mit SSL-Fehlern), da weder der Node- noch der
-  Python-Build-Stage die Company-Root/Zwischen-CA kannten — `backend/certs/`
-  enthält jetzt die Company-CA-Zertifikate, beide Stages binden sie per
+  Python-Build-Stage die Company-Root/Zwischen-CA kannten — eigene CA-Zertifikate
+  lassen sich jetzt in `backend/certs/` ablegen, beide Stages binden sie per
   `update-ca-certificates` ein (zusätzlich `NODE_EXTRA_CA_CERTS`,
   `SSL_CERT_FILE`, `PIP_CERT`)

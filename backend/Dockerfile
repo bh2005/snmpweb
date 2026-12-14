@@ -2,7 +2,7 @@ FROM node:20-alpine AS frontend
 
 # Company-Root/Zwischen-CA, damit npm hinter der TLS-Inspection des Firmenproxies
 # funktioniert (der Proxy signiert ausgehende HTTPS-Verbindungen mit dieser CA).
-COPY backend/certs/*.crt /usr/local/share/ca-certificates/
+COPY backend/certs/ /usr/local/share/ca-certificates/
 # apk selbst braucht ca-certificates fuer HTTPS, das ist hier noch nicht
 # vorhanden (Henne-Ei) -> Alpine-Mirror kurz per HTTP statt HTTPS ansprechen,
 # davon ist der Firmenproxy (TLS-Inspection nur bei HTTPS) nicht betroffen.
@@ -29,7 +29,7 @@ RUN apt-get update \
 # requests/urllib3 (genutzt fuer MIB-Downloads von mibs.pysnmp.com), die
 # sonst ihr eigenes certifi-Zertifikatsbuendel nutzen und zusaetzliche CAs
 # aus update-ca-certificates ignorieren wuerden.
-COPY backend/certs/*.crt /usr/local/share/ca-certificates/
+COPY backend/certs/ /usr/local/share/ca-certificates/
 RUN update-ca-certificates
 ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt

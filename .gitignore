@@ -4,6 +4,8 @@ __pycache__/
 venv/
 .env
 users.yaml
+# eigene CA-Zertifikate nur lokal ablegen
+backend/certs/*.crt
 /data/
 /mibs/
 frontend/node_modules/
